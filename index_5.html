@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navdeep Singh Matharoo — Cloud Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EDF0F3;
+    --surface: #FFFFFF;
+    --surface-2: #E3E8ED;
+    --ink: #1C2531;
+    --ink-muted: #59657A;
+    --ink-dim: #8C9AAD;
+    --line: #D5DCE4;
+    --accent: #35618C;
+    --accent-soft: rgba(53,97,140,0.08);
+    --rust: #9C5A30;
+    --rust-soft: rgba(156,90,48,0.10);
+    --radius: 4px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  a{ color: inherit; }
+  .wrap{ max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .mono{ font-family: 'IBM Plex Mono', monospace; }
+
+  h1,h2,h3{ font-family: 'Fraunces', serif; font-weight: 500; letter-spacing: -0.01em; }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{ content: ""; width: 22px; height: 1px; background: var(--accent); flex-shrink: 0; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(237,240,243,0.92);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; height: 64px; }
+  .brand{ font-family:'Fraunces', serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  nav ul{ list-style:none; display:flex; gap: 32px; }
+  nav ul a{ text-decoration:none; color: var(--ink-muted); font-size: 13.5px; font-family:'IBM Plex Mono', monospace; transition: color .2s; }
+  nav ul a:hover{ color: var(--accent); }
+  .nav-cta{ border: 1px solid var(--ink); color: var(--ink) !important; padding: 6px 16px; }
+  .nav-cta:hover{ background: var(--ink); color: var(--bg) !important; }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding: 88px 0 0; border-bottom: 1px solid var(--line); }
+  .hero-top{ padding-bottom: 64px; max-width: 680px; }
+
+  .hero h1.role{
+    font-family:'Fraunces', serif; font-weight: 500;
+    font-size: clamp(32px, 4.4vw, 50px); line-height: 1.12;
+    margin-bottom: 22px; letter-spacing: -0.01em; color: var(--ink);
+  }
+  .hero p.lead{ color: var(--ink-muted); font-size: 16.5px; max-width: 480px; margin-bottom: 32px; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom: 36px; }
+
+  .btn{ font-family:'IBM Plex Mono', monospace; font-size: 13px; padding: 12px 22px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition: all .2s; border: 1px solid var(--ink); }
+  .btn-primary{ background: var(--ink); color: var(--bg); }
+  .btn-primary:hover{ background: var(--accent); border-color: var(--accent); }
+  .btn-ghost{ border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover{ border-color: var(--ink); }
+
+  .meta-row{ display:flex; gap: 24px; flex-wrap:wrap; font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-dim); }
+  .meta-row span{ color: var(--ink-muted); }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 80px 0; border-bottom: 1px solid var(--line); }
+  .section-head{ margin-bottom: 42px; max-width: 620px; }
+  .section-head h2{ font-size: clamp(24px, 3vw, 30px); margin-bottom: 10px; }
+  .section-head p{ color: var(--ink-muted); font-size: 15px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1.4fr 1fr; gap: 56px; }
+  .about-grid p{ color: var(--ink-muted); margin-bottom: 16px; font-size: 15.5px; }
+  .about-stats{ display:grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border:1px solid var(--line); }
+  .stat{ background: var(--surface); padding: 22px 20px; }
+  .stat .num{ font-family:'Fraunces', serif; font-size: 27px; font-weight:600; color: var(--ink); }
+  .stat .label{ font-family:'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-dim); margin-top:6px; }
+
+  /* ---------- EXPERIENCE (flight log) ---------- */
+  .log{ border: 1px solid var(--line); background: var(--surface); }
+  .log-header{ display:grid; grid-template-columns: 170px 1fr; font-family:'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-dim); padding: 12px 24px; border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: .05em; background: var(--surface-2); }
+  .log-entry{ display:grid; grid-template-columns: 170px 1fr; padding: 28px 24px; border-bottom: 1px solid var(--line); }
+  .log-entry:last-child{ border-bottom:none; }
+  .log-time{ font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent); }
+  .log-role{ font-size: 19px; font-family:'Fraunces',serif; font-weight:600; margin-bottom:2px; }
+  .log-org{ font-size: 13px; color: var(--ink-dim); font-family:'IBM Plex Mono', monospace; margin-bottom: 15px; }
+  .log-entry ul{ list-style:none; }
+  .log-entry li{ position:relative; padding-left: 18px; margin-bottom: 9px; color: var(--ink-muted); font-size: 14.5px; }
+  .log-entry li::before{ content:"—"; position:absolute; left:0; color: var(--ink-dim); }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .proj-card{ background: var(--surface); padding: 28px 24px; display:flex; flex-direction:column; transition: background .2s; }
+  .proj-card:hover{ background: var(--surface-2); }
+  .proj-tag{ font-family:'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--rust); background: var(--rust-soft); display:inline-block; padding: 3px 9px; margin-bottom: 16px; width: fit-content; }
+  .proj-card h3{ font-size: 17px; margin-bottom: 10px; }
+  .proj-card p{ color: var(--ink-muted); font-size: 13.8px; margin-bottom: 18px; flex-grow:1; }
+  .proj-stack{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom: 18px; }
+  .proj-stack span{ font-family:'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-dim); border: 1px solid var(--line); padding: 3px 8px; }
+  .proj-link{ font-family:'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--accent); text-decoration:none; }
+  .proj-link:hover{ text-decoration: underline; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border:1px solid var(--line); }
+  .skill-block{ background: var(--surface); padding: 24px 22px; }
+  .skill-block .cidr{ font-family:'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-dim); margin-bottom: 12px; }
+  .skill-block h4{ font-family:'Fraunces', serif; font-size: 16px; margin-bottom: 14px; font-weight:600; }
+  .tag-cloud{ display:flex; flex-wrap:wrap; gap: 7px; }
+  .tag-cloud span{ font-family:'IBM Plex Mono', monospace; font-size: 11.5px; padding: 5px 10px; border: 1px solid var(--line); color: var(--ink-muted); }
+
+  /* ---------- CERTS / EDU ---------- */
+  .cred-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  .cred-block h3{ font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 20px; }
+  .cred-item{ border-left: 2px solid var(--line); padding: 2px 0 20px 20px; position: relative; }
+  .cred-item::before{ content:""; position:absolute; left:-5px; top:5px; width: 8px; height:8px; background: var(--bg); border: 2px solid var(--accent); }
+  .cred-item h4{ font-size: 15.5px; margin-bottom: 4px; font-family:'Fraunces',serif; font-weight:600; }
+  .cred-item p{ color: var(--ink-dim); font-size: 12.5px; font-family:'IBM Plex Mono', monospace; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{ padding: 84px 0 40px; border-bottom:none; }
+  .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items:center; }
+  .contact h2{ font-size: clamp(26px,3.2vw,34px); margin-bottom: 16px; }
+  .contact p{ color: var(--ink-muted); font-size: 15px; max-width: 420px; }
+  .contact-card{ border: 1px solid var(--line); background: var(--surface); }
+  .contact-row{ display:flex; justify-content:space-between; align-items:center; padding: 16px 20px; border-bottom: 1px solid var(--line); font-family:'IBM Plex Mono', monospace; font-size: 13.5px; }
+  .contact-row:last-child{ border-bottom:none; }
+  .contact-row span:first-child{ color: var(--ink-dim); text-transform: uppercase; font-size: 11px; letter-spacing: 0.04em; }
+  .contact-row a{ text-decoration:none; color: var(--ink); }
+  .contact-row a:hover{ color: var(--accent); }
+
+  footer p{ color: var(--ink-dim); font-size: 12px; font-family:'IBM Plex Mono', monospace; text-align:center; padding: 24px 0; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 880px){
+    nav ul{ display:none; }
+    .about-grid{ grid-template-columns: 1fr; }
+    .proj-grid{ grid-template-columns: 1fr; }
+    .skills-grid{ grid-template-columns: 1fr; }
+    .cred-grid{ grid-template-columns: 1fr; }
+    .contact-grid{ grid-template-columns: 1fr; }
+    .log-entry, .log-header{ grid-template-columns: 1fr; gap: 6px; }
+    .log-time{ margin-bottom: 4px; }
+  }
+
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">Navdeep Singh Matharoo</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta mono">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-top">
+    <div>
+      <h1 class="role">Cloud Engineer</h1>
+      <p class="lead">3+ years across ERP operations and production AWS architecture. Currently designing multi-tier, highly-available environments at Wipro — the kind that stay up whether or not anyone's watching.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="meta-row">
+        <div>Based in <span>Delhi NCR</span> · open to Pune, Bangalore, Gurgaon, Noida</div>
+        <div><span>M.Tech</span>, BITS Pilani</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">About</div>
+      <h2 style="margin-bottom:22px; font-size: clamp(22px,2.6vw,28px);">From ERP operations to production AWS architecture</h2>
+      <p>I started in application support on an enterprise ERP platform — sales, procurement, inventory — where I learned how business-critical systems actually break, and how to fix them under pressure. That troubleshooting instinct carried straight into cloud work.</p>
+      <p>Today I design and operate multi-tier AWS environments as a Cloud Engineer at Wipro: custom VPCs, load-balanced EC2 fleets, Aurora databases, and the security groups and route tables that hold it all together. I run failover drills, tune CloudWatch alerts, and write the runbooks the next on-call engineer will thank me for.</p>
+      <p>I'm currently pursuing AWS Solutions Architect – Associate, and looking for my next Cloud Engineer or DevOps role.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><div class="num">3+</div><div class="label">YEARS IN IT</div></div>
+      <div class="stat"><div class="num">99.9%</div><div class="label">APPLICATION-LAYER AVAILABILITY</div></div>
+      <div class="stat"><div class="num">6</div><div class="label">EC2 INSTANCES LOAD-BALANCED</div></div>
+      <div class="stat"><div class="num">&lt;5min</div><div class="label">DEPLOY TIME, JENKINS → K8S</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Experience</div>
+      <h2>Flight log</h2>
+      <p>Each entry logs more altitude — more traffic, more responsibility, closer to production.</p>
+    </div>
+
+    <div class="log">
+      <div class="log-header"><span>Timeframe</span><span>Role</span></div>
+
+      <div class="log-entry">
+        <div class="log-time">Nov 2025 — Present</div>
+        <div>
+          <div class="log-role">Site Reliability Engineer L1</div>
+          <div class="log-org">Wipro Limited · Delhi NCR (Hybrid)</div>
+          <ul>
+            <li>Architected a production-grade multi-tier AWS environment — custom /16 VPC, 2 public and 4 private subnets across 2 AZs, Internet Gateway, and NAT Gateway — for 3 application tiers.</li>
+            <li>Deployed 6 EC2 instances behind an Application Load Balancer with health checks, removing single points of failure and holding 99.9% availability at the application layer.</li>
+            <li>Provisioned an Amazon Aurora (MySQL) cluster in a dedicated DB subnet with Multi-AZ standby, automated backups, and encryption at rest to meet RPO/RTO targets.</li>
+            <li>Hardened the network with least-privilege Security Group rules and IAM policies across all EC2 service roles.</li>
+            <li>Optimised route tables across subnets, taking mis-routing incidents to zero post-deployment.</li>
+            <li>Ran on-call incidents through structured RCA and CloudWatch alert tuning, cutting mean time to resolution.</li>
+            <li>Built a full Jenkins → Docker → Kubernetes pipeline, taking deployment time from manual to under 5 minutes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="log-entry">
+        <div class="log-time">Aug 2022 — Oct 2025</div>
+        <div>
+          <div class="log-role">.NET Developer L1 → Junior Cloud Transition Role</div>
+          <div class="log-org">Wipro Limited · Delhi NCR (Hybrid)</div>
+          <ul>
+            <li>Supported ERP platform operations (sales, procurement, inventory) for an enterprise client.</li>
+            <li>Identified 4 recurring workflow gaps in order processing and proposed system-level fixes, reducing manual touchpoints.</li>
+            <li>Executed UAT across 10+ release cycles, validating requirements and preventing production defects.</li>
+            <li>Coordinated change management for 15+ system updates — the incident-comms muscle now central to Cloud Engineering work.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="log-entry">
+        <div class="log-time">Feb 2021 — Jul 2021</div>
+        <div>
+          <div class="log-role">Developer &amp; DevOps Intern</div>
+          <div class="log-org">Net Core Info Business Pvt Ltd · Noida</div>
+          <ul>
+            <li>Built and deployed a full-stack To-Do app (Python/Django + React) with complete CRUD REST APIs, live on cloud infrastructure.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Projects</div>
+      <h2>What I've shipped</h2>
+      <p>A mix of production infrastructure and self-directed builds — each one cloud-native by design.</p>
+    </div>
+
+    <div class="proj-grid">
+      <div class="proj-card">
+        <span class="proj-tag">Personal project</span>
+        <h3>URL Shortener Service</h3>
+        <p>A production-grade URL-shortening REST API with 3 endpoints (shorten, redirect, health-check), containerised on a slim Python image and built to swap SQLite for RDS Aurora with a single env-var change.</p>
+        <div class="proj-stack"><span>Python</span><span>Flask</span><span>Docker</span><span>SQLAlchemy</span><span>Terraform</span></div>
+        <a class="proj-link" href="https://github.com/navdeepsinghm/url-shortner" target="_blank" rel="noopener">github.com/navdeepsinghm/url-shortner →</a>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-tag">Wipro — Cloud Engineer role</span>
+        <h3>Production Multi-Tier AWS Architecture</h3>
+        <p>A 3-tier VPC (web → app → DB) with an ALB, Auto Scaling–ready EC2 in private subnets, and Aurora MySQL isolated in its own DB subnet. Validated zero-downtime through a multi-AZ failover test.</p>
+        <div class="proj-stack"><span>VPC</span><span>EC2</span><span>ALB</span><span>IAM</span><span>Aurora</span><span>CloudWatch</span></div>
+        <a class="proj-link" href="#experience">Now the team's reference design →</a>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-tag">Intern project</span>
+        <h3>Automated CI/CD Pipeline</h3>
+        <p>A Jenkins → Docker → Kubernetes pipeline where every code push triggers a build, image push, and rolling deployment with zero downtime — cutting manual deployment effort by roughly 80%.</p>
+        <div class="proj-stack"><span>Jenkins</span><span>Docker</span><span>Kubernetes</span><span>Git</span></div>
+        <a class="proj-link" href="#experience">Blueprint for later work →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Skills</div>
+      <h2>What's in the toolbox</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="cidr">10.0.1.0/24</div>
+        <h4>AWS Services</h4>
+        <div class="tag-cloud"><span>EC2</span><span>VPC</span><span>IAM</span><span>RDS Aurora</span><span>ALB</span><span>Lambda</span><span>Route 53</span><span>S3</span><span>CloudWatch</span><span>Auto Scaling</span><span>Systems Manager</span><span>NAT Gateway</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="cidr">10.0.2.0/24</div>
+        <h4>Networking</h4>
+        <div class="tag-cloud"><span>Custom VPC design</span><span>Public/Private Subnets</span><span>Internet Gateway</span><span>NAT Gateway</span><span>Route Tables</span><span>Security Groups</span><span>NACLs</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="cidr">10.0.3.0/24</div>
+        <h4>DevOps &amp; CI/CD</h4>
+        <div class="tag-cloud"><span>Docker</span><span>Jenkins</span><span>Kubernetes</span><span>Git/GitHub</span><span>Bash</span><span>Python (boto3)</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="cidr">10.0.4.0/24</div>
+        <h4>Infrastructure</h4>
+        <div class="tag-cloud"><span>Terraform</span><span>CloudFormation</span><span>Linux Admin</span><span>Windows Server</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="cidr">10.0.5.0/24</div>
+        <h4>Monitoring</h4>
+        <div class="tag-cloud"><span>CloudWatch</span><span>Prometheus (basics)</span><span>Grafana (basics)</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="cidr">10.0.6.0/24</div>
+        <h4>Development &amp; Ops</h4>
+        <div class="tag-cloud"><span>Python</span><span>Django</span><span>React</span><span>.NET Core</span><span>MySQL</span><span>REST APIs</span><span>Incident Mgmt</span><span>RCA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap cred-grid">
+    <div class="cred-block">
+      <h3>Certifications</h3>
+      <div class="cred-item"><h4>AWS Certified Cloud Practitioner (CLF-C02)</h4><p>Currently pursuing · Expected Q3 2026</p></div>
+      <div class="cred-item"><h4>AWS Certified Solutions Architect – Associate (SAA-C03)</h4><p>Pursuing · Expected Q4 2026</p></div>
+    </div>
+    <div class="cred-block">
+      <h3>Education</h3>
+      <div class="cred-item"><h4>M.Tech in Computer Applications</h4><p>BITS Pilani · Jun 2023 – Present</p></div>
+      <div class="cred-item"><h4>Bachelor of Computer Applications (BCA)</h4><p>Guru Gobind Singh Indraprastha University, Delhi · Jun 2019 – Jun 2022</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2>Let's talk infrastructure.</h2>
+      <p>Open to Cloud Engineer and DevOps roles — happy to walk through the architecture above in more detail, or talk through yours.</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-row"><span>Email</span><a href="mailto:navdeepsinghm07@gmail.com">navdeepsinghm07@gmail.com</a></div>
+      <div class="contact-row"><span>Phone</span><a href="tel:+917838640855">+91 7838640855</a></div>
+      <div class="contact-row"><span>LinkedIn</span><a href="https://linkedin.com/in/navdeep-singh-matharoo" target="_blank" rel="noopener">navdeep-singh-matharoo</a></div>
+      <div class="contact-row"><span>GitHub</span><a href="https://github.com/navdeepsinghm" target="_blank" rel="noopener">navdeepsinghm</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><p>© 2026 Navdeep Singh Matharoo · Built with HTML/CSS · No frameworks, no single points of failure.</p></div>
+</footer>
+
+</body>
+</html>
